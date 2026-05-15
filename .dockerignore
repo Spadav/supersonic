@@ -1,0 +1,17 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.git
+.gitignore
+*.wav
+*.mp3
+*.flac
+*.opus
+*.pcm
+supersonic_project_plan.md

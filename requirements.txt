@@ -1,0 +1,6 @@
+supertonic>=1.2.0
+fastapi>=0.100.0
+uvicorn>=0.20.0
+soundfile>=0.12.0
+num2words>=0.5.13
+python-multipart>=0.0.9

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperSonic</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <div>
+                <span class="logo">Super<span>Sonic</span></span>
+            </div>
+            <div class="top-meta">
+                <span>LOCAL TTS</span>
+                <span>OPENAI COMPAT</span>
+                <span class="status" id="status"><span class="dot"></span><span class="status-text">Connecting</span></span>
+            </div>
+        </header>
+
+        <section class="panel input-section">
+            <div class="section-label"><span>01</span><span>Input</span></div>
+            <textarea id="textInput" placeholder="SPEAK_" rows="6"></textarea>
+            <div class="input-footer">
+                <span class="hint">31 languages / wav / mp3 / opus / flac</span>
+                <span><span class="char-count" id="charCount">0</span>/4096</span>
+            </div>
+        </section>
+
+        <section class="panel controls-panel">
+            <div class="section-label"><span>02</span><span>Parameters</span></div>
+            <div class="controls">
+                <label class="field">
+                    <span>Voice</span>
+                    <select id="voiceSelect"></select>
+                </label>
+                <label class="field">
+                    <span>Language</span>
+                    <select id="langSelect"></select>
+                </label>
+                <label class="field">
+                    <span>Format</span>
+                    <select id="formatSelect">
+                        <option value="wav">WAV</option>
+                        <option value="mp3">MP3</option>
+                        <option value="opus">OPUS</option>
+                        <option value="flac">FLAC</option>
+                    </select>
+                </label>
+                <div class="slider-group">
+                    <label>Speed</label>
+                    <div class="slider-row">
+                <input type="range" id="speedSlider" min="0.7" max="2.0" step="0.1" value="1.0">
+                        <span id="speedVal">1.0</span>
+                    </div>
+                </div>
+                <div class="slider-group">
+                    <label>Steps</label>
+                    <div class="slider-row">
+                <input type="range" id="stepsSlider" min="5" max="12" step="1" value="8">
+                        <span id="stepsVal">8</span>
+                    </div>
+                </div>
+                <label class="stream-toggle field">
+                    <span>Mode</span>
+                    <span class="toggle-wrap">
+                        <input type="checkbox" id="streamToggle">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Stream</span>
+                    </span>
+                </label>
+                <div class="engine-note">ONNX / CPU</div>
+            </div>
+        </section>
+
+        <button id="generateBtn">Generate_</button>
+
+        <section class="panel output" id="output" style="display:none">
+            <div class="section-label"><span>03</span><span>Output</span></div>
+            <audio id="audioPlayer" controls style="display:none"></audio>
+            <div class="stream-info" id="streamInfo" style="display:none">
+                <div class="visualizer" id="visualizer">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+            <div class="output-footer">
+                <button id="downloadBtn" class="download-btn">Download</button>
+                <div class="stats" id="stats"></div>
+            </div>
+        </section>
+
+        <section class="panel voice-upload">
+            <div class="section-label"><span>04</span><span>Custom Voice</span></div>
+            <div class="voice-upload-row">
+                <input type="file" id="voiceFileInput" accept=".json" hidden>
+                <button id="uploadVoiceBtn" class="upload-btn">Upload Voice JSON</button>
+                <span id="uploadStatus" class="upload-status"></span>
+            </div>
+            <p class="hint">Export a voice style from <a href="https://supertonic.supertone.ai/voice_builder" target="_blank">Voice Builder</a> and upload the JSON here.</p>
+        </section>
+
+        <section class="panel history" id="historySection" style="display:none">
+            <div class="history-header">
+                <div class="section-label"><span>05</span><span>History</span></div>
+                <button id="clearHistory">Clear</button>
+            </div>
+            <div id="historyList"></div>
+        </section>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
