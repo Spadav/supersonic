@@ -9,7 +9,7 @@ services:
       SUPERSONIC_PORT: 8880
       SUPERSONIC_LOG_LEVEL: INFO
     volumes:
-      - supertonic-cache:/root/.cache/supertonic3
+      - supertonic-cache:/root/.cache
       - ./voices:/app/voices
     restart: unless-stopped
 

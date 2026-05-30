@@ -22,3 +22,6 @@ voices/*.tmp
 
 .DS_Store
 Thumbs.db
+
+# slop-detector: governance config (contains codebase complexity surface — keep private)
+.slopconfig.yaml
