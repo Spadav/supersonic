@@ -60,7 +60,7 @@ http://127.0.0.1:8880
 The compose file keeps the Supertonic model cache in a Docker volume so the model is not downloaded every time:
 
 ```text
-supertonic-cache:/root/.cache/supertonic3
+supertonic-cache:/root/.cache
 ```
 
 Custom uploaded voices are persisted through:
